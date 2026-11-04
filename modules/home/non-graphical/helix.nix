@@ -1,12 +1,47 @@
 {
   pkgs,
+  pkgs-unstable,
+  lib,
+  inputs,
   ...
 }:
+let
+
+  helix-unwrapped-new-runtime = pkgs.helix-unwrapped.overrideAttrs (origUnwrapped: {
+    src = pkgs.fetchFromGitHub {
+      owner = "mattwparas";
+      repo = "helix";
+      rev = "47b4664ac868b334c9cb914d6b6bfa2045249d13";
+      hash = "sha256-+090DLPNNsDoYpAEgH9r5+8n0jQSbL7/5ThUJIT2yGg=";
+    };
+  });
+  grammarsOverlay = [
+    (final: prev: {
+      tree-sitter-systemverilog = pkgs-unstable.tree-sitter-grammars.tree-sitter-systemverilog;
+    })
+    pkgs.helix.defaultGrammarsOverlay
+  ];
+  steelixWithNewRuntime = pkgs.steelix.override (orig: {
+    helix = pkgs.helix.override (origHelix: {
+      helix-unwrapped = helix-unwrapped-new-runtime;
+      inherit grammarsOverlay;
+      lockedGrammars = lib.importJSON "${inputs.nixpkgs}/pkgs/by-name/he/helix/grammars.json" // {
+        systemverilog = { };
+      };
+    });
+    helix-unwrapped = helix-unwrapped-new-runtime;
+  });
+in
 {
+  _module.args.pkgs-unstable = import inputs.nixpkgs-unstable {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfree = true;
+  };
+
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    package = pkgs.steelix;
+    package = steelixWithNewRuntime;
 
     settings = {
       theme = "noctalia";
