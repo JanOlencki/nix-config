@@ -5,7 +5,7 @@
     ./niri
     ./terminal.nix
     ./browser.nix
-    ./vscodium.nix
+    ./vscode.nix
   ];
 
   home.packages = with pkgs; [

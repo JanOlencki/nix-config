@@ -37,33 +37,18 @@ let
         ln -s ${themeFile} $dir/themes/noctalia-color-theme.json
       '';
 
-  openVsx =
-    {
-      publisher,
-      name,
-      version,
-      hash,
-    }:
-    pkgs.vscode-utils.buildVscodeMarketplaceExtension {
-      mktplcRef = { inherit publisher name version; };
-      vsix = pkgs.fetchurl {
-        url = "https://open-vsx.org/api/${publisher}/${name}/${version}/file/${publisher}.${name}-${version}.vsix";
-        inherit hash;
-      };
-    };
-
-  dance = openVsx {
+  dance = pkgs.vscode-utils.extensionFromVscodeMarketplace {
     publisher = "gregoire";
     name = "dance";
-    version = "0.5.16";
-    hash = "sha256-VC9ITkCDqK20bHUzBs8j8AmRprBSdlce0JmJsWa2bnQ=";
+    version = "0.5.16000";
+    hash = "sha256-LOUsRQ18G4xARYO7RLz/YHvMv+Jg7ICWDG40iDjWWww=";
   };
 
-  danceHelix = openVsx {
+  danceHelix = pkgs.vscode-utils.extensionFromVscodeMarketplace {
     publisher = "gregoire";
     name = "dance-helix";
-    version = "0.1.1";
-    hash = "sha256-dlYkT/qbNsymdcu4P2RL5mwp74VTgHLOYB8ck8YMzaQ=";
+    version = "0.1.1001";
+    hash = "sha256-wWOlBsOJEQ8rjN3yMsegYg/8t3Jy6Gz/RyCn4/Ts7ZE=";
   };
 in
 {
@@ -75,9 +60,9 @@ in
     output_path = themeFile;
   };
 
-  programs.vscodium = {
+  programs.vscode = {
     enable = true;
-    package = pkgs.vscodium-fhs;
+    package = pkgs.vscode.fhs;
 
     profiles.default = {
       extensions = [
@@ -88,16 +73,27 @@ in
       ];
       keybindings = [
         {
-          "key" = "alt+k";
-          "command" = "workbench.action.nextEditorInGroup";
+          "key" = "alt+l";
+          "command" = "workbench.action.nextEditor";
         }
         {
-          "key" = "alt+j";
-          "command" = "workbench.action.previousEditorInGroup";
+          "key" = "alt+h";
+          "command" = "workbench.action.previousEditor";
         }
       ];
       userSettings = {
         "editor.codeLens" = false;
+
+        # Resolved by fontconfig to the system monospace font.
+        "editor.fontFamily" = "monospace";
+        "scm.inputFontFamily" = "editor";
+        "chat.editor.fontFamily" = "monospace";
+
+        "telemetry.telemetryLevel" = "off";
+        "update.mode" = "none";
+        "extensions.autoUpdate" = false;
+        "extensions.autoCheckUpdates" = false;
+
         "diffEditor.ignoreTrimWhitespace" = false;
         "editor.autoClosingOvertype" = "never";
         "editor.autoClosingDelete" = "never";
