@@ -3,11 +3,10 @@
   programs.niri.settings.binds = {
     "Mod+Space" = {
       action.spawn = [
-        "noctalia-shell"
-        "ipc"
-        "call"
+        "noctalia"
+        "msg"
+        "panel-toggle"
         "launcher"
-        "toggle"
       ];
       hotkey-overlay.hidden = true;
     };
@@ -27,70 +26,56 @@
     };
 
     "XF86AudioRaiseVolume".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
-      "volume"
-      "increase"
+      "noctalia"
+      "msg"
+      "volume-up"
     ];
     "XF86AudioLowerVolume".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
-      "volume"
-      "decrease"
+      "noctalia"
+      "msg"
+      "volume-down"
     ];
     "XF86AudioMute".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
-      "volume"
-      "muteOutput"
+      "noctalia"
+      "msg"
+      "volume-mute"
     ];
 
     "XF86AudioPrev".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
+      "noctalia"
+      "msg"
       "media"
       "previous"
     ];
     "XF86AudioPlay".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
+      "noctalia"
+      "msg"
       "media"
-      "playPause"
+      "toggle"
     ];
     "XF86AudioNext".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
+      "noctalia"
+      "msg"
       "media"
       "next"
     ];
 
     "XF86MonBrightnessUp".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
-      "brightness"
-      "increase"
+      "noctalia"
+      "msg"
+      "brightness-up"
     ];
     "XF86MonBrightnessDown".action.spawn = [
-      "noctalia-shell"
-      "ipc"
-      "call"
-      "brightness"
-      "decrease"
+      "noctalia"
+      "msg"
+      "brightness-down"
     ];
 
     "Mod+V" = {
       action.spawn = [
-        "noctalia-shell"
-        "ipc"
-        "call"
-        "launcher"
+        "noctalia"
+        "msg"
+        "panel-toggle"
         "clipboard"
       ];
       hotkey-overlay.title = "Clipboard";
@@ -101,21 +86,19 @@
     };
     "Mod+O" = {
       action.spawn = [
-        "noctalia-shell"
-        "ipc"
-        "call"
-        "lockScreen"
+        "noctalia"
+        "msg"
+        "session"
         "lock"
       ];
       hotkey-overlay.title = "Lock";
     };
     "Mod+Shift+O" = {
       action.spawn = [
-        "noctalia-shell"
-        "ipc"
-        "call"
-        "sessionMenu"
-        "toggle"
+        "noctalia"
+        "msg"
+        "panel-toggle"
+        "session"
       ];
       hotkey-overlay.title = "Session menu";
     };

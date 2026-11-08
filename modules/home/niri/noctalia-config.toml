@@ -1,0 +1,179 @@
+config_version = 20
+
+[bar.widgets]
+center = [ "workspaces" ]
+end = [ "media", "tray", "notifications", "network", "bluetooth", "volume", "battery", "control-center" ]
+margin_ends = 0
+position = "bottom"
+start = [ "launcher", "clock", "cpu", "ram", "network_rx" ]
+
+[control_center]
+hidden_tabs = [ "weather" ]
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = false
+    timeout = 510.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 1000.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 480.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+transition = [ "fade" ]
+transition_duration = 300
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 778.0
+    output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+
+[shell]
+circular_avatar = false
+
+    [shell.launcher]
+    default_view = "pinned"
+    fetch_exchange_rates = false
+    pinned = [ "firefox", "org.wezfurlong.wezterm" ]
+    show_app_actions = true
+
+    [shell.panel]
+    control_center_position = "bottom_right"
+
+<<<<<<< HEAD
+[weather]
+enabled = false
+=======
+[theme]
+builtin = "Gruvbox"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "helix", "kcolorscheme", "qt" ]
+    community_ids = [ "vscode", "bat", "lsd", "starship", "zellij" ]
+
+[wallpaper]
+directory = "/home/jachu/nix-ws/nix-config/assets"
+
+    [wallpaper.default]
+    path = "/home/jachu/nix-ws/nix-config/assets/nix-wallpaper-dracula.png"
+
+    [wallpaper.last]
+    path = "/home/jachu/nix-ws/nix-config/assets/nix-wallpaper-dracula.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/jachu/nix-ws/nix-config/assets/nix-wallpaper-dracula.png"
+>>>>>>> 5a3d34f (fixup! Use Noctalia v5)
+
+[widget.clock]
+format = "{:%H:%M %a, %d %b}"
+tooltip_format = "{:%H:%M:%S (%p) %A, %d %B %Y,  W%W}"
+
+[widget.cpu]
+label_min_width = 32
+
+[widget.network_rx]
+label_min_width = 32
+visualization = "none"
+
+[widget.ram]
+label_min_width = 32
+
+[widget.sysmon]
+stat = "ram_used"
