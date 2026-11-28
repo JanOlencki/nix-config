@@ -37,7 +37,7 @@
     languages = {
       language-server = {
         ltex-ls = {
-          command = "${pkgs.ltex-ls}/bin/ltex-ls";
+          command = "${pkgs.ltex-ls-plus}/bin/ltex-ls-plus";
         };
       };
       language = [

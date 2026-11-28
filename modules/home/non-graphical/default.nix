@@ -26,7 +26,7 @@
     ranger
     edir
     dust
-    ltex-ls
+    ltex-ls-plus
     tldr
     sd
     ouch
