@@ -1,213 +1,212 @@
 { config, ... }:
 {
-  programs.niri.settings.binds = {
+  wayland.windowManager.niri.settings.binds = {
     "Mod+Space" = {
-      action.spawn = [
+      spawn = [
         "noctalia"
         "msg"
         "panel-toggle"
         "launcher"
       ];
-      hotkey-overlay.hidden = true;
+      _props.hotkey-overlay-title = null;
     };
 
     "Mod+P" = {
-      action.screenshot.show-pointer = false;
-      hotkey-overlay.title = "Printscreen";
-
+      screenshot._props.show-pointer = false;
+      _props.hotkey-overlay-title = "Printscreen";
     };
     "Mod+Shift+P" = {
-      action.screenshot-window = { };
-      hotkey-overlay.title = "Printscreen window";
+      screenshot-window._props.show-pointer = false;
+      _props.hotkey-overlay-title = "Printscreen window";
     };
     "Mod+Ctrl+P" = {
-      action.screenshot-screen.show-pointer = false;
-      hotkey-overlay.title = "Printscreen screen";
+      screenshot-screen = {};
+      _props.hotkey-overlay-title = "Printscreen screen";
     };
 
-    "XF86AudioRaiseVolume".action.spawn = [
+    "XF86AudioRaiseVolume".spawn = [
       "noctalia"
       "msg"
       "volume-up"
     ];
-    "XF86AudioLowerVolume".action.spawn = [
+    "XF86AudioLowerVolume".spawn = [
       "noctalia"
       "msg"
       "volume-down"
     ];
-    "XF86AudioMute".action.spawn = [
+    "XF86AudioMute".spawn = [
       "noctalia"
       "msg"
       "volume-mute"
     ];
 
-    "XF86AudioPrev".action.spawn = [
+    "XF86AudioPrev".spawn = [
       "noctalia"
       "msg"
       "media"
       "previous"
     ];
-    "XF86AudioPlay".action.spawn = [
+    "XF86AudioPlay".spawn = [
       "noctalia"
       "msg"
       "media"
       "toggle"
     ];
-    "XF86AudioNext".action.spawn = [
+    "XF86AudioNext".spawn = [
       "noctalia"
       "msg"
       "media"
       "next"
     ];
 
-    "XF86MonBrightnessUp".action.spawn = [
+    "XF86MonBrightnessUp".spawn = [
       "noctalia"
       "msg"
       "brightness-up"
     ];
-    "XF86MonBrightnessDown".action.spawn = [
+    "XF86MonBrightnessDown".spawn = [
       "noctalia"
       "msg"
       "brightness-down"
     ];
 
     "Mod+V" = {
-      action.spawn = [
+      spawn = [
         "noctalia"
         "msg"
         "panel-toggle"
         "clipboard"
       ];
-      hotkey-overlay.title = "Clipboard";
+      _props.hotkey-overlay-title = "Clipboard";
     };
     "Mod+C" = {
-      action.spawn = [ "wezterm" ];
-      hotkey-overlay.title = "Wezterm";
+      spawn = [ "wezterm" ];
+      _props.hotkey-overlay-title = "Wezterm";
     };
     "Mod+O" = {
-      action.spawn = [
+      spawn = [
         "noctalia"
         "msg"
         "session"
         "lock"
       ];
-      hotkey-overlay.title = "Lock";
+      _props.hotkey-overlay-title = "Lock";
     };
     "Mod+Shift+O" = {
-      action.spawn = [
+      spawn = [
         "noctalia"
         "msg"
         "panel-toggle"
         "session"
       ];
-      hotkey-overlay.title = "Session menu";
+      _props.hotkey-overlay-title = "Session menu";
     };
   }
-  // (with config.lib.niri.actions; {
+  // {
     "Mod+Slash" = {
-      action = show-hotkey-overlay;
-      hotkey-overlay.hidden = true;
+      show-hotkey-overlay = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Q" = {
-      action = close-window;
-      hotkey-overlay.title = "Close window";
+      close-window = { };
+      _props.hotkey-overlay-title = "Close window";
     };
     "Mod+MouseMiddle" = {
-      action = close-window;
-      hotkey-overlay.hidden = true;
+      close-window = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Shift+WheelScrollDown" = {
-      action = focus-column-or-monitor-right;
-      cooldown-ms = 150;
+      focus-column-or-monitor-right = { };
+      _props.cooldown-ms = 150;
     };
     "Mod+Shift+WheelScrollUp" = {
-      action = focus-column-or-monitor-left;
-      cooldown-ms = 150;
+      focus-column-or-monitor-left = { };
+      _props.cooldown-ms = 150;
     };
     "Mod+Alt+WheelScrollDown" = {
-      action = focus-column-or-monitor-right;
-      cooldown-ms = 150;
+      focus-column-or-monitor-right = { };
+      _props.cooldown-ms = 150;
     };
     "Mod+Alt+WheelScrollUp" = {
-      action = focus-column-or-monitor-left;
-      cooldown-ms = 150;
+      focus-column-or-monitor-left = { };
+      _props.cooldown-ms = 150;
     };
     "Mod+WheelScrollDown" = {
-      action = focus-workspace-down;
-      cooldown-ms = 150;
+      focus-workspace-down = { };
+      _props.cooldown-ms = 150;
     };
     "Mod+WheelScrollUp" = {
-      action = focus-workspace-up;
-      cooldown-ms = 150;
+      focus-workspace-up = { };
+      _props.cooldown-ms = 150;
     };
     "MouseForward" = {
-      action = focus-column-or-monitor-left;
+      focus-column-or-monitor-left = { };
     };
     "MouseBack" = {
-      action = focus-column-or-monitor-right;
+      focus-column-or-monitor-right = { };
     };
     "Mod+W" = {
-      action = switch-preset-column-width;
+      switch-preset-column-width = { };
     };
     "Mod+M" = {
-      action = maximize-column;
+      maximize-column = { };
     };
     "Mod+A" = {
-      action = toggle-overview;
-      hotkey-overlay.title = "Overview";
+      toggle-overview = { };
+      _props.hotkey-overlay-title = "Overview";
     };
 
-    "Mod+S".action = set-dynamic-cast-window;
-    "Mod+Shift+S".action = set-dynamic-cast-monitor;
-    "Ctrl+Mod+S".action = clear-dynamic-cast-target;
+    "Mod+S".set-dynamic-cast-window = { };
+    "Mod+Shift+S".set-dynamic-cast-monitor = { };
+    "Ctrl+Mod+S".clear-dynamic-cast-target = { };
 
-    "Mod+H".action = focus-column-or-monitor-left;
-    "Mod+Left".action = focus-column-or-monitor-left;
-    "Mod+Shift+H".action = swap-window-left;
-    "Mod+Shift+Left".action = swap-window-left;
+    "Mod+H".focus-column-or-monitor-left = { };
+    "Mod+Left".focus-column-or-monitor-left = { };
+    "Mod+Shift+H".swap-window-left = { };
+    "Mod+Shift+Left".swap-window-left = { };
 
     "Mod+J" = {
-      action = focus-workspace-down;
-      hotkey-overlay.hidden = true;
+      focus-workspace-down = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Down" = {
-      action = focus-workspace-down;
-      hotkey-overlay.hidden = true;
+      focus-workspace-down = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Shift+J" = {
-      action = move-window-to-workspace-down;
-      hotkey-overlay.hidden = true;
+      move-window-to-workspace-down = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Shift+Down" = {
-      action = move-window-to-workspace-down;
-      hotkey-overlay.hidden = true;
+      move-window-to-workspace-down = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+K" = {
-      action = focus-workspace-up;
-      hotkey-overlay.hidden = true;
+      focus-workspace-up = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Up" = {
-      action = focus-workspace-up;
-      hotkey-overlay.hidden = true;
+      focus-workspace-up = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Shift+K" = {
-      action = move-window-to-workspace-up;
-      hotkey-overlay.hidden = true;
+      move-window-to-workspace-up = { };
+      _props.hotkey-overlay-title = null;
     };
     "Mod+Shift+Up" = {
-      action = move-window-to-workspace-up;
-      hotkey-overlay.hidden = true;
+      move-window-to-workspace-up = { };
+      _props.hotkey-overlay-title = null;
     };
 
-    "Mod+L".action = focus-column-or-monitor-right;
-    "Mod+Right".action = focus-column-or-monitor-right;
-    "Mod+Shift+L".action = swap-window-right;
-    "Mod+Shift+Right".action = swap-window-right;
+    "Mod+L".focus-column-or-monitor-right = { };
+    "Mod+Right".focus-column-or-monitor-right = { };
+    "Mod+Shift+L".swap-window-right = { };
+    "Mod+Shift+Right".swap-window-right = { };
 
-    "Ctrl+Mod+J".action = move-workspace-down;
-    "Ctrl+Mod+K".action = move-workspace-up;
+    "Ctrl+Mod+J".move-workspace-down = { };
+    "Ctrl+Mod+K".move-workspace-up = { };
 
-    "Mod+F".action = fullscreen-window;
-    "Mod+Shift+F".action = toggle-window-floating;
-  });
+    "Mod+F".fullscreen-window = { };
+    "Mod+Shift+F".toggle-window-floating = { };
+  };
 }

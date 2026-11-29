@@ -6,11 +6,6 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    niri-flake = {
-      url = "github:sodiboo/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -30,7 +25,6 @@
       homeConfigurationModules = {
         default.imports = [
           ./modules/home
-          inputs.niri-flake.homeModules.niri
         ];
 
         non-graphical.imports = [

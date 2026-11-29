@@ -24,7 +24,7 @@
       "https://noctalia.cachix.org"
     ];
     extra-trusted-public-keys = [
-     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 
@@ -61,7 +61,7 @@
     ];
     fontconfig = {
       defaultFonts = {
-        serif = [  "Cantarell" ];
+        serif = [ "Cantarell" ];
         sansSerif = [ "Cantarell" ];
         monospace = [ "JetBrainsMono Nerd Font" ];
       };

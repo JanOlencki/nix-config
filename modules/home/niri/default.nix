@@ -33,28 +33,21 @@ in
     };
   };
 
-  programs.niri = {
+  wayland.windowManager.niri = {
     enable = true;
-    package = pkgs.niri;
     settings = {
-      xwayland-satellite.enable = true;
-      xwayland-satellite.path = pkgs.lib.getExe pkgs.xwayland-satellite;
       prefer-no-csd = true;
-      spawn-at-startup = [
-        {
-          command = [
-            "noctalia"
-          ];
-        }
-      ];
+      spawn-at-startup = "noctalia";
       input = {
-        focus-follows-mouse.enable = true;
+        focus-follows-mouse = { };
         mouse.accel-profile = "flat";
         touchpad = {
+          tap = {};
+          natural-scroll = {};
           accel-profile = "flat";
           click-method = "clickfinger";
         };
-        warp-mouse-to-focus.enable = true;
+        warp-mouse-to-focus = { };
       };
       layout = {
         default-column-width.proportion = 0.5;
@@ -66,49 +59,43 @@ in
           right = 0;
           bottom = 1;
         };
-        preset-column-widths = [
+        preset-column-widths._children = [
           { proportion = 0.5; }
           { proportion = 2. / 3.; }
           { proportion = 1. / 3.; }
         ];
       };
       gestures = {
-        hot-corners.enable = false;
+        hot-corners.off = { };
       };
-      window-rules = [
-        {
-          matches = [
-            {
-              app-id = "firefox";
-            }
-          ];
-          open-maximized = true;
-          clip-to-geometry = true;
-        }
-
-        {
-          matches = [
-            {
-              app-id = "wezterm";
-            }
-          ];
-          open-maximized = true;
-        }
-
-        {
-          matches = [
-            {
-              app-id = "firefox";
-              title = "Extension:.*";
-            }
-          ];
-          open-floating = true;
-        }
-      ];
       hotkey-overlay = {
         skip-at-startup = true;
         hide-not-bound = true;
       };
+
+      _children = [
+        {
+          window-rule._children = [
+            {
+              match._props = {
+                app-id = "firefox";
+              };
+              open-maximized = true;
+              clip-to-geometry = true;
+            }
+          ];
+        }
+        {
+          window-rule._children = [
+            {
+              match._props = {
+                app-id = "wezterm";
+              };
+              open-maximized = true;
+            }
+          ];
+        }
+      ];
     };
   };
 }
