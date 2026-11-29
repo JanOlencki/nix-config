@@ -1,6 +1,22 @@
 {
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
+{
+  programs.noctalia.settings.theme.templates.user.wezterm = {
+    input_path = "${pkgs.noctalia}/share/noctalia/assets/templates/wezterm/wezterm.toml";
+    output_path = "$XDG_CONFIG_HOME/wezterm/colors/noctalia.toml";
+    post_hook = "touch $XDG_CONFIG_HOME/wezterm/wezterm.lua";
+  };
+
   programs.wezterm = {
     enable = true;
+    settings = {
+      color_scheme = "Noctalia";
+      font = lib.generators.mkLuaInline ''wezterm.font_with_fallback { "JetBrainsMono Nerd Font" }'';
+    };
     extraConfig = ''
       return {
         enable_tab_bar = false,

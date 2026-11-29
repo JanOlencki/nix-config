@@ -5,6 +5,7 @@ center = [ "workspaces" ]
 end = [ "media", "tray", "notifications", "network", "bluetooth", "volume", "battery", "control-center" ]
 margin_ends = 0
 position = "bottom"
+radius = 0
 start = [ "launcher", "clock", "cpu", "ram", "network_rx" ]
 
 [control_center]
@@ -24,6 +25,9 @@ hidden_tabs = [ "weather" ]
 
     [[control_center.shortcuts]]
     type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "dark_mode"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -123,6 +127,9 @@ enabled = true
 
 [shell]
 circular_avatar = false
+corner_radius_scale = 0.10000000149011612
+font_family = "Cantarell"
+show_close_buttons = false
 
     [shell.launcher]
     default_view = "pinned"
@@ -133,10 +140,6 @@ circular_avatar = false
     [shell.panel]
     control_center_position = "bottom_right"
 
-<<<<<<< HEAD
-[weather]
-enabled = false
-=======
 [theme]
 builtin = "Gruvbox"
 community_palette = "Oxocarbon"
@@ -146,7 +149,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "helix", "kcolorscheme", "qt" ]
-    community_ids = [ "vscode", "bat", "lsd", "starship", "zellij" ]
+    community_ids = [ "bat", "lsd", "starship", "zellij" ]
 
 [wallpaper]
 directory = "/home/jachu/nix-ws/nix-config/assets"
@@ -159,7 +162,6 @@ directory = "/home/jachu/nix-ws/nix-config/assets"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/jachu/nix-ws/nix-config/assets/nix-wallpaper-dracula.png"
->>>>>>> 5a3d34f (fixup! Use Noctalia v5)
 
 [widget.clock]
 format = "{:%H:%M %a, %d %b}"

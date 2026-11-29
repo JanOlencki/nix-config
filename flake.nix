@@ -11,15 +11,6 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    stylix = {
-      url = "github:danth/stylix/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-    };
   };
 
   outputs =
@@ -32,7 +23,6 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-
     in
     {
       formatter.${system} = pkgs.nixfmt-tree;
@@ -40,7 +30,6 @@
       homeConfigurationModules = {
         default.imports = [
           ./modules/home
-          inputs.noctalia.homeModules.default
           inputs.niri-flake.homeModules.niri
         ];
 
@@ -57,20 +46,9 @@
         };
       };
 
-      stylixModules = {
-        default.imports = [
-          ./modules/stylix
-        ];
-        non-graphical.imports = [
-          ./modules/stylix/non-graphical.nix
-        ];
-      };
-
       homeConfigurations."root" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [
-          inputs.stylix.homeManagerModules.stylix
-          self.stylixModules.non-graphical
           self.homeConfigurationModules.non-graphical
           {
             home.username = "root";

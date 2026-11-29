@@ -54,6 +54,19 @@
       };
     };
   };
+  fonts = {
+    packages = with pkgs; [
+      cantarell-fonts
+      nerd-fonts.jetbrains-mono
+    ];
+    fontconfig = {
+      defaultFonts = {
+        serif = [  "Cantarell" ];
+        sansSerif = [ "Cantarell" ];
+        monospace = [ "JetBrainsMono Nerd Font" ];
+      };
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     sbctl

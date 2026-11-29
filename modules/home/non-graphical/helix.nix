@@ -9,6 +9,7 @@
     package = pkgs.steelix;
 
     settings = {
+      theme = "noctalia";
       editor = {
         true-color = true;
         color-modes = true;
