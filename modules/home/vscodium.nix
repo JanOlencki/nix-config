@@ -1,6 +1,7 @@
 {
-  programs.vscode = {
+  programs.vscodium = {
     enable = true;
+    pkg = pkgs.vscodium-fhs;
 
     profiles.default = {
       keybindings = [
@@ -16,9 +17,7 @@
       userSettings = {
         "editor.codeLens" = false;
         "diffEditor.ignoreTrimWhitespace" = false;
-        "editor.autoClosingBrackets" = "never";
         "editor.autoClosingOvertype" = "never";
-        "editor.autoClosingQuotes" = "never";
         "editor.autoClosingDelete" = "never";
         "editor.acceptSuggestionOnCommitCharacter" = false;
         "editor.acceptSuggestionOnEnter" = "off";
