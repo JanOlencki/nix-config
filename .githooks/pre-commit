@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Fail the commit if any staged Nix file is not formatted with `nix fmt`.
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.nix' |
+  xargs -0 -r nix fmt --no-write-lock-file -- --tree-root . --fail-on-change

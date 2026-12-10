@@ -22,6 +22,12 @@
     {
       formatter.${system} = pkgs.nixfmt-tree;
 
+      devShells.${system}.default = pkgs.mkShell {
+        shellHook = ''
+          git config core.hooksPath .githooks
+        '';
+      };
+
       homeConfigurationModules = {
         default.imports = [
           ./modules/home
