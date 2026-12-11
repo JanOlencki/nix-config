@@ -30,6 +30,9 @@
 
   programs.onlyoffice.enable = true;
 
+  # gcr-ssh-agent from gnome-keyring (enabled by the NixOS module) is the SSH agent.
+  services.ssh-agent.enable = false;
+
   xdg.configFile."fontconfig/conf.d/53-disable-ligatures.conf".text = ''
     <?xml version='1.0'?>
     <!DOCTYPE fontconfig SYSTEM 'urn:fontconfig:fonts.dtd'>

@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   ...
 }:
 {
@@ -46,7 +47,7 @@
       };
     };
   };
-  services.ssh-agent.enable = true;
+  services.ssh-agent.enable = lib.mkDefault true;
 
   programs.lsd = {
     enable = true;
