@@ -42,6 +42,7 @@
         "$git_metrics"
         "$git_status"
         "$nix_shell"
+        "\${custom.fhs}"
         "$cmd_duration"
         "$line_break"
         "$jobs"
@@ -74,6 +75,14 @@
       nix_shell = {
         format = "[\\[$symbol\\]]($style)";
         symbol = "❄";
+      };
+      custom.fhs = {
+        description = "Shows when the shell runs inside a Nix FHS environment";
+        when = "test -d /.host-etc";
+        shell = [ "sh" ];
+        format = "[\\[$symbol\\]]($style)";
+        symbol = "FHS";
+        style = "bold yellow";
       };
     };
   };
