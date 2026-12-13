@@ -12,6 +12,7 @@
   services.xserver.enable = true;
   services.displayManager.sddm.enable = true;
   services.gnome.gnome-keyring.enable = true;
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "60s";
 
   # Nix
   nixpkgs.config.allowUnfree = true;
