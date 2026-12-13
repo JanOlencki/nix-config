@@ -1,9 +1,57 @@
+{ config, pkgs, ... }:
+let
+  # Rendered by Noctalia from the community VSCode template; see the user template below.
+  themeFile = "${config.xdg.dataHome}/noctalia/vscode/noctalia-color-theme.json";
+
+  # A theme extension whose color theme is a link to the file Noctalia renders.
+  noctaliaTheme =
+    let
+      publisher = "noctalia";
+      name = "noctalia-theme";
+      uniqueId = "${publisher}.${name}";
+      version = "0.0.0";
+      packageJson = builtins.toJSON {
+        inherit name publisher version;
+        displayName = "Noctalia";
+        engines.vscode = "^1.0.0";
+        contributes.themes = [
+          {
+            label = "Noctalia";
+            uiTheme = "vs-dark";
+            path = "./themes/noctalia-color-theme.json";
+          }
+        ];
+      };
+    in
+    pkgs.runCommand "vscode-extension-${uniqueId}-${version}"
+      {
+        inherit version;
+        vscodeExtPublisher = publisher;
+        vscodeExtName = name;
+        vscodeExtUniqueId = uniqueId;
+      }
+      ''
+        dir=$out/share/vscode/extensions/${uniqueId}
+        mkdir -p $dir/themes
+        echo '${packageJson}' > $dir/package.json
+        ln -s ${themeFile} $dir/themes/noctalia-color-theme.json
+      '';
+in
 {
+  programs.noctalia.settings.theme.templates.user.vscode = {
+    input_path = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/e56851fce188ae8421442e682607829249bcb564/vscode/vscode.json";
+      hash = "sha256-+ttwrR5teOo4vIth6oumaC/zbCI8xWCYN7uilzAebC8=";
+    };
+    output_path = themeFile;
+  };
+
   programs.vscodium = {
     enable = true;
     pkg = pkgs.vscodium-fhs;
 
     profiles.default = {
+      extensions = [ noctaliaTheme ];
       keybindings = [
         {
           "key" = "alt+k";
@@ -28,6 +76,7 @@
         "editor.foldingHighlight" = false;
         "extensions.ignoreRecommendations" = true;
         "files.autoSave" = "onWindowChange";
+        "workbench.colorTheme" = "Noctalia";
       };
     };
   };

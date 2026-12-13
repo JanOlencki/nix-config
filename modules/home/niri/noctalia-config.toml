@@ -148,8 +148,8 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "helix", "kcolorscheme", "qt" ]
-    community_ids = [ "bat", "lsd", "starship", "zellij" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "helix", "kcolorscheme", "niri", "qt" ]
+    community_ids = [ "bat", "lsd", "yazi", "zellij" ]
 
 [wallpaper]
 directory = "/home/jachu/nix-ws/nix-config/assets"

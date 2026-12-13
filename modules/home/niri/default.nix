@@ -6,7 +6,6 @@ let
   sessionVariables = {
     GDK_BACKEND = "wayland";
     QT_QPA_PLATFORM = "wayland";
-    QT_STYLE_OVERRIDE = "kvantum";
     SDL_VIDEODRIVER = "wayland";
     MOZ_ENABLE_WAYLAND = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
@@ -42,8 +41,8 @@ in
         focus-follows-mouse = { };
         mouse.accel-profile = "flat";
         touchpad = {
-          tap = {};
-          natural-scroll = {};
+          tap = { };
+          natural-scroll = { };
           accel-profile = "flat";
           click-method = "clickfinger";
         };
