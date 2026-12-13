@@ -1,3 +1,4 @@
+{ config, pkgs, ... }:
 {
   programs.noctalia = {
     enable = true;
@@ -7,5 +8,17 @@
         default = ../../../assets/nix-wallpaper-dracula.png;
       };
     };
+  };
+
+  # Zellij ignores SIGTERM and delays shutdown, so kill its sessions on logout.
+  systemd.user.services.zellij-kill-sessions = {
+    Unit.Description = "Kill Zellij sessions when the user session stops";
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.coreutils}/bin/true";
+      ExecStop = "-${config.programs.zellij.package}/bin/zellij kill-all-sessions --yes";
+    };
+    Install.WantedBy = [ "default.target" ];
   };
 }
