@@ -3,10 +3,12 @@
     enable = true;
     settings = {
       theme = "noctalia";
+      default_layout = "nix";
       show_startup_tips = false;
       advanced_mouse_actions = false;
       pane_frames = false;
     };
+    layouts.nix = ./zellij-layouts/nix.kdl;
     extraConfig = ''
       keybinds {
         locked  {
