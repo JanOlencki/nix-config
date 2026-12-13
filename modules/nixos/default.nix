@@ -5,6 +5,7 @@
 {
   imports = [
     ./non-graphical.nix
+    ./plymouth.nix
   ];
 
   # Desktop environment and display manager
