@@ -1,5 +1,6 @@
 {
   pkgs,
+  config,
   ...
 }:
 let
@@ -32,11 +33,23 @@ in
     };
   };
 
+  home.pointerCursor = {
+    gtk.enable = true;
+    x11.enable = true;
+    package = pkgs.kdePackages.breeze;
+    name = "breeze_cursors";
+    size = 24;
+  };
+
   wayland.windowManager.niri = {
     enable = true;
     settings = {
       prefer-no-csd = true;
       spawn-at-startup = "noctalia";
+      cursor = {
+        xcursor-theme = config.home.pointerCursor.name;
+        xcursor-size = config.home.pointerCursor.size;
+      };
       input = {
         focus-follows-mouse = { };
         mouse.accel-profile = "flat";
