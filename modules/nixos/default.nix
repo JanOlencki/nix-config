@@ -58,15 +58,40 @@
   };
   fonts = {
     packages = with pkgs; [
-      cantarell-fonts
       nerd-fonts.jetbrains-mono
+      noto-fonts
     ];
+    fontDir.enable = true;
     fontconfig = {
       defaultFonts = {
-        serif = [ "Cantarell" ];
-        sansSerif = [ "Cantarell" ];
+        serif = [
+          "Noto Serif"
+          "Noto Color Emoji"
+        ];
+        sansSerif = [
+          "Noto Sans"
+          "Noto Color Emoji"
+        ];
         monospace = [ "JetBrainsMono Nerd Font" ];
+        emoji = [
+          "Noto Color Emoji"
+          "Noto Emoji"
+        ];
       };
+      useEmbeddedBitmaps = true;
+      localConf = ''
+        <?xml version='1.0'?>
+        <!DOCTYPE fontconfig SYSTEM 'urn:fontconfig:fonts.dtd'>
+        <fontconfig>
+          <match target="font">
+            <edit name="fontfeatures" mode="assign">
+              <string>liga=0</string>
+              <string>calt=0</string>
+              <string>clig=0</string>
+            </edit>
+          </match>
+        </fontconfig>
+      '';
     };
   };
 
