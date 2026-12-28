@@ -33,17 +33,6 @@
   # gcr-ssh-agent from gnome-keyring (enabled by the NixOS module) is the SSH agent.
   services.ssh-agent.enable = false;
 
-  xdg.configFile."fontconfig/conf.d/53-disable-ligatures.conf".text = ''
-    <?xml version='1.0'?>
-    <!DOCTYPE fontconfig SYSTEM 'urn:fontconfig:fonts.dtd'>
-    <fontconfig>
-      <match target="font">
-        <edit name="fontfeatures" mode="assign">
-          <string>liga=0</string>
-          <string>calt=0</string>
-          <string>clig=0</string>
-        </edit>
-      </match>
-    </fontconfig>
-  '';
+  # Avoid Gnome apps overriding font
+  dconf.settings."org/gnome/desktop/interface".font-name = "Noto Sans 12";
 }
