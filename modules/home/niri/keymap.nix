@@ -20,7 +20,7 @@
       _props.hotkey-overlay-title = "Printscreen window";
     };
     "Mod+Ctrl+P" = {
-      screenshot-screen = {};
+      screenshot-screen = { };
       _props.hotkey-overlay-title = "Printscreen screen";
     };
 
