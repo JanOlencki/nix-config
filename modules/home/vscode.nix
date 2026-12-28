@@ -1,7 +1,13 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 let
   # Rendered by Noctalia from the community VSCode template; see the user template below.
   themeFile = "${config.xdg.dataHome}/noctalia/vscode/noctalia-color-theme.json";
+  monospace = "'${builtins.head osConfig.fonts.fontconfig.defaultFonts.monospace}', monospace";
 
   # A theme extension whose color theme is a link to the file Noctalia renders.
   noctaliaTheme =
@@ -75,9 +81,9 @@ in
     output_path = themeFile;
   };
 
-  programs.vscodium = {
+  programs.vscode = {
     enable = true;
-    package = pkgs.vscodium-fhs;
+    package = pkgs.vscode;
 
     profiles.default = {
       extensions = [
@@ -88,16 +94,24 @@ in
       ];
       keybindings = [
         {
-          "key" = "alt+k";
-          "command" = "workbench.action.nextEditorInGroup";
+          "key" = "alt+l";
+          "command" = "workbench.action.nextEditor";
         }
         {
-          "key" = "alt+j";
-          "command" = "workbench.action.previousEditorInGroup";
+          "key" = "alt+h";
+          "command" = "workbench.action.previousEditor";
         }
       ];
       userSettings = {
         "editor.codeLens" = false;
+
+        "editor.fontFamily" = monospace;
+        "editor.inlayHints.fontFamily" = monospace;
+        "editor.inlineSuggest.fontFamily" = monospace;
+        "scm.inputFontFamily" = monospace;
+        "debug.console.fontFamily" = monospace;
+        "chat.editor.fontFamily" = monospace;
+
         "diffEditor.ignoreTrimWhitespace" = false;
         "editor.autoClosingOvertype" = "never";
         "editor.autoClosingDelete" = "never";
